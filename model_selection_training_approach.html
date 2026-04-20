@@ -1,0 +1,183 @@
+
+<style>
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500; display: inline-block; }
+.badge-green { background: var(--color-background-success); color: var(--color-text-success); }
+.badge-amber { background: var(--color-background-warning); color: var(--color-text-warning); }
+.badge-red { background: var(--color-background-danger); color: var(--color-text-danger); }
+.badge-blue { background: var(--color-background-info); color: var(--color-text-info); }
+.bar { height: 8px; border-radius: 4px; margin-top: 4px; }
+.step { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--color-background-info); color: var(--color-text-info); font-size: 12px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.step-body { flex: 1; }
+.step-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 2px; }
+.step-sub { font-size: 12px; color: var(--color-text-secondary); margin: 0; font-family: var(--font-mono); }
+.recommended { border: 2px solid var(--color-border-info); }
+</style>
+
+<h2 style="font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px;">Which model to use</h2>
+<p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 16px;">Rated for churn prediction on ~7,000 row Telco dataset on an i3 laptop</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px;">
+
+  <div class="card recommended">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span style="font-size:14px; font-weight:500;">XGBoost</span>
+      <span class="badge badge-blue">Use this</span>
+    </div>
+    <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:10px;">Gradient boosted trees. Best accuracy + SHAP built-in</div>
+    <div style="font-size:11px; color:var(--color-text-secondary);">Accuracy</div>
+    <div class="bar" style="background:#378ADD; width:90%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:6px;">Speed on i3</div>
+    <div class="bar" style="background:#378ADD; width:85%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:6px;">Explainability</div>
+    <div class="bar" style="background:#378ADD; width:95%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:8px;">Train time: ~15 sec</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span style="font-size:14px; font-weight:500;">Random forest</span>
+      <span class="badge badge-green">Good backup</span>
+    </div>
+    <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:10px;">Many decision trees voting together. Easy to understand</div>
+    <div style="font-size:11px; color:var(--color-text-secondary);">Accuracy</div>
+    <div class="bar" style="background:#1D9E75; width:82%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:6px;">Speed on i3</div>
+    <div class="bar" style="background:#1D9E75; width:75%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:6px;">Explainability</div>
+    <div class="bar" style="background:#1D9E75; width:80%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:8px;">Train time: ~20 sec</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span style="font-size:14px; font-weight:500;">Logistic regression</span>
+      <span class="badge badge-amber">Simple baseline</span>
+    </div>
+    <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:10px;">Simplest model. Fast but misses complex patterns</div>
+    <div style="font-size:11px; color:var(--color-text-secondary);">Accuracy</div>
+    <div class="bar" style="background:#BA7517; width:65%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:6px;">Speed on i3</div>
+    <div class="bar" style="background:#BA7517; width:98%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:6px;">Explainability</div>
+    <div class="bar" style="background:#BA7517; width:70%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:8px;">Train time: ~2 sec</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span style="font-size:14px; font-weight:500;">Neural network</span>
+      <span class="badge badge-red">Skip for MVP</span>
+    </div>
+    <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:10px;">Deep learning. Overkill for tabular data, needs GPU</div>
+    <div style="font-size:11px; color:var(--color-text-secondary);">Accuracy</div>
+    <div class="bar" style="background:#E24B4A; width:80%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:6px;">Speed on i3</div>
+    <div class="bar" style="background:#E24B4A; width:20%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:6px;">Explainability</div>
+    <div class="bar" style="background:#E24B4A; width:30%;"></div>
+    <div style="font-size:11px; color:var(--color-text-secondary); margin-top:8px;">Train time: 5-10 min</div>
+  </div>
+
+</div>
+
+<h2 style="font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px;">Training approach — step by step</h2>
+<p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 16px;">The exact pipeline to follow using XGBoost</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+
+<div>
+  <p style="font-size: 13px; font-weight: 500; margin: 0 0 12px; color: var(--color-text-secondary);">Phase 1 — Data prep</p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <p class="step-title">Load & inspect</p>
+      <p class="step-sub">df.info(), df.isnull().sum()</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <p class="step-title">Fix TotalCharges column</p>
+      <p class="step-sub">pd.to_numeric(..., errors='coerce')</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <p class="step-title">Encode Yes/No columns</p>
+      <p class="step-sub">map({'Yes':1,'No':0})</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <p class="step-title">One-hot encode categoricals</p>
+      <p class="step-sub">pd.get_dummies(df, drop_first=True)</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <p class="step-title">Handle class imbalance</p>
+      <p class="step-sub">scale_pos_weight = No_count / Yes_count</p>
+    </div>
+  </div>
+</div>
+
+<div>
+  <p style="font-size: 13px; font-weight: 500; margin: 0 0 12px; color: var(--color-text-secondary);">Phase 2 — Train & evaluate</p>
+
+  <div class="step">
+    <div class="step-num">6</div>
+    <div class="step-body">
+      <p class="step-title">Split train / test</p>
+      <p class="step-sub">train_test_split(X, y, test_size=0.2)</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">7</div>
+    <div class="step-body">
+      <p class="step-title">Train XGBoost</p>
+      <p class="step-sub">XGBClassifier(n_estimators=200)</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">8</div>
+    <div class="step-body">
+      <p class="step-title">Evaluate — use F1, not accuracy</p>
+      <p class="step-sub">classification_report(y_test, y_pred)</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">9</div>
+    <div class="step-body">
+      <p class="step-title">Add SHAP explainability</p>
+      <p class="step-sub">shap.TreeExplainer(model)</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">10</div>
+    <div class="step-body">
+      <p class="step-title">Save model</p>
+      <p class="step-sub">pickle.dump(model, open('model.pkl','wb'))</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div style="margin-top: 20px; padding: 12px 16px; background: var(--color-background-warning); border-radius: var(--border-radius-md);">
+  <p style="font-size: 13px; font-weight: 500; color: var(--color-text-warning); margin: 0 0 4px;">Important — don't use accuracy as your metric</p>
+  <p style="font-size: 12px; color: var(--color-text-warning); margin: 0;">The dataset has ~73% non-churn and ~27% churn. A model that always says "no churn" gets 73% accuracy but is useless. Use F1-score or AUC-ROC instead.</p>
+</div>
